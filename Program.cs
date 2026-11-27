@@ -6,8 +6,9 @@ using Microsoft.Extensions.AI;
 // dotnet add package Microsoft.Agents.AI.Workflows --prerelease
 using Microsoft.Agents.AI.Workflows;
 
-var deploymentName = "gpt-5";
+var deploymentName = "gpt-5.4-mini";
 var endpoint = Environment.GetEnvironmentVariable("endpoint_" + deploymentName, EnvironmentVariableTarget.User) ?? throw new InvalidOperationException("Azure endpoint is not set.");
+endpoint = endpoint.Replace("/openai/v1/", "/");
 var credential = new AzureCliCredential();
 
 // Create the model hosting client
